@@ -101,12 +101,15 @@ public class Login extends JPanel {
         panel.putClientProperty(FlatClientProperties.STYLE, "" +
                 "background:null");
         admin = new JRadioButton("Admin");
+        emp = new JRadioButton("Employee");
         cust = new JRadioButton("Customer");
         groupType = new ButtonGroup();
         groupType.add(admin);
+        groupType.add(emp);
         groupType.add(cust);
         admin.setSelected(true);
         panel.add(admin);
+        panel.add(emp);
         panel.add(cust);
         return panel;
     }
@@ -117,6 +120,7 @@ public class Login extends JPanel {
     private JButton cmdLogin;
     private JRadioButton admin;
     private JRadioButton cust;
+    private JRadioButton emp;
     private ButtonGroup groupType;
     private JRadioButton txtUserType;
 }

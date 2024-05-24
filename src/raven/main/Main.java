@@ -42,7 +42,7 @@ public class Main extends javax.swing.JFrame {
         // applyComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
         
         
-        setTitle("FlatLaf Login");
+        setTitle("RAVEN & NAIZA BIBE");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(new Dimension(1200, 700));
         setLocationRelativeTo(null);

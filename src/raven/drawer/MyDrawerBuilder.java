@@ -8,6 +8,7 @@ import raven.drawer.component.menu.MenuEvent;
 import raven.drawer.component.menu.MenuValidation;
 import raven.drawer.component.menu.SimpleMenuOption;
 import raven.form.TestForm;
+import raven.form.AddEmployees;
 import raven.main.Main;
 import raven.swing.AvatarIcon;
 import raven.tabbed.WindowsTabbed;
@@ -66,7 +67,12 @@ public class MyDrawerBuilder extends SimpleDrawerBuilder {
                     public void selected(MenuAction action, int index, int subIndex) {
                         if (index == 0) {
                             WindowsTabbed.getInstance().addTab("Test Form", new TestForm());
-                        } else if (index == 9) {
+                        } else if (index == 1) {
+                            if (subIndex == 1) {
+                                WindowsTabbed.getInstance().addTab("Employees", new AddEmployees());
+                            }
+                        
+                        }else if (index == 9) {
                             Main.main.login();
                         }
                         System.out.println("Menu selected " + index + " " + subIndex);
