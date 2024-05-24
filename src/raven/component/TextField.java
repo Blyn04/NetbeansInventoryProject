@@ -1,86 +1,193 @@
 package raven.component;
 
-import java.awt.AlphaComposite;
 import java.awt.Color;
-import java.awt.Cursor;
+import java.awt.Font;
+import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-import java.awt.Point;
+import java.awt.Insets;
 import java.awt.RenderingHints;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.image.BufferedImage;
-import javax.swing.JButton;
+import java.awt.geom.Rectangle2D;
+import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 import org.jdesktop.animation.timing.Animator;
 import org.jdesktop.animation.timing.TimingTarget;
 import org.jdesktop.animation.timing.TimingTargetAdapter;
 
-public class TextField extends JButton {
+public class TextField extends JTextField {
 
-    public Color getEffectColor() {
-        return effectColor;
+    public String getHelperText() {
+        return helperText;
     }
 
-    public void setEffectColor(Color effectColor) {
-        this.effectColor = effectColor;
+    public void setHelperText(String helperText) {
+        this.helperText = helperText;
+        repaint();
     }
 
-    private Animator animator;
-    private int targetSize;
-    private float animatSize;
-    private Point pressedPoint;
-    private float alpha;
-    private Color effectColor = new Color(173, 173, 173);
+    public String getLabelText() {
+        return labelText;
+    }
+
+    public void setLabelText(String labelText) {
+        this.labelText = labelText;
+    }
+
+    public Color getLineColor() {
+        return lineColor;
+    }
+
+    public void setLineColor(Color lineColor) {
+        this.lineColor = lineColor;
+    }
+
+    private final Animator animator;
+    private boolean animateHinText = true;
+    private float location;
+    private boolean show;
+    private boolean mouseOver = false;
+    private String labelText = "Label";
+    private String helperText = "";
+    private int spaceHelperText = 15;
+    private Color lineColor = new Color(16,153,214);
 
     public TextField() {
-        setContentAreaFilled(false);
-        setBorder(new EmptyBorder(5, 5, 5, 5));
-        setBackground(Color.WHITE);
-        setCursor(new Cursor(Cursor.HAND_CURSOR));
+        setBorder(new EmptyBorder(20, 3, 23, 3));
+        setSelectionColor(new Color(48,203,255));
         addMouseListener(new MouseAdapter() {
             @Override
-            public void mousePressed(MouseEvent me) {
-                targetSize = Math.max(getWidth(), getHeight()) * 2;
-                animatSize = 0;
-                pressedPoint = me.getPoint();
-                alpha = 0.5f;
-                if (animator.isRunning()) {
-                    animator.stop();
-                }
-                animator.start();
+            public void mouseEntered(MouseEvent me) {
+                mouseOver = true;
+                repaint();
+            }
+
+            @Override
+            public void mouseExited(MouseEvent me) {
+                mouseOver = false;
+                repaint();
+            }
+        });
+        addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent fe) {
+                showing(false);
+            }
+
+            @Override
+            public void focusLost(FocusEvent fe) {
+                showing(true);
             }
         });
         TimingTarget target = new TimingTargetAdapter() {
             @Override
+            public void begin() {
+                animateHinText = getText().equals("");
+            }
+
+            @Override
             public void timingEvent(float fraction) {
-                if (fraction > 0.5f) {
-                    alpha = 1 - fraction;
-                }
-                animatSize = fraction * targetSize;
+                location = fraction;
                 repaint();
             }
+
         };
-        animator = new Animator(400, target);
+        animator = new Animator(300, target);
         animator.setResolution(0);
+        animator.setAcceleration(0.5f);
+        animator.setDeceleration(0.5f);
+    }
+
+    private void showing(boolean action) {
+        if (animator.isRunning()) {
+            animator.stop();
+        } else {
+            location = 1;
+        }
+        animator.setStartFraction(1f - location);
+        show = action;
+        location = 1f - location;
+        animator.start();
     }
 
     @Override
-    protected void paintComponent(Graphics grphcs) {
+    public void paint(Graphics grphcs) {
+        super.paint(grphcs);
+        Graphics2D g2 = (Graphics2D) grphcs;
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_LCD_HRGB);
         int width = getWidth();
         int height = getHeight();
-        BufferedImage img = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
-        Graphics2D g2 = img.createGraphics();
-        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        g2.setColor(getBackground());
-        g2.fillRoundRect(0, 0, width, height, height, height);
-        if (pressedPoint != null) {
-            g2.setColor(effectColor);
-            g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_ATOP, alpha));
-            g2.fillOval((int) (pressedPoint.x - animatSize / 2), (int) (pressedPoint.y - animatSize / 2), (int) animatSize, (int) animatSize);
+        if (mouseOver) {
+            g2.setColor(lineColor);
+        } else {
+            g2.setColor(new Color(16,153,214));
         }
+        g2.fillRect(2, height - spaceHelperText - 1, width - 4, 1);
+        createHintText(g2);
+        createLineStyle(g2);
+        createHelperText(g2);
         g2.dispose();
-        grphcs.drawImage(img, 0, 0, null);
-        super.paintComponent(grphcs);
+    }
+
+    private void createHintText(Graphics2D g2) {
+        Insets in = getInsets();
+        g2.setColor(new Color(16,153,214));
+        FontMetrics ft = g2.getFontMetrics();
+        Rectangle2D r2 = ft.getStringBounds(labelText, g2);
+        double height = getHeight() - in.top - in.bottom;
+        double textY = (height - r2.getHeight()) / 2;
+        double size;
+        if (animateHinText) {
+            if (show) {
+                size = 18 * (1 - location);
+            } else {
+                size = 18 * location;
+            }
+        } else {
+            size = 18;
+        }
+        g2.drawString(labelText, in.right, (int) (in.top + textY + ft.getAscent() - size));
+    }
+
+    private void createLineStyle(Graphics2D g2) {
+        if (isFocusOwner()) {
+            double width = getWidth() - 4;
+            int height = getHeight() - spaceHelperText;
+            g2.setColor(lineColor);
+            double size;
+            if (show) {
+                size = width * (1 - location);
+            } else {
+                size = width * location;
+            }
+            double x = (width - size) / 2;
+            g2.fillRect((int) (x + 2), height - 2, (int) size, 2);
+        }
+    }
+
+    private void createHelperText(Graphics2D g2) {
+        if (helperText != null && !helperText.equals("")) {
+            Insets in = getInsets();
+            int height = getHeight() - 15;
+            g2.setColor(new Color(255,0,0));
+            Font font = getFont();
+            g2.setFont(font.deriveFont(0, font.getSize() - 1));
+            FontMetrics ft = g2.getFontMetrics();
+            Rectangle2D r2 = ft.getStringBounds(labelText, g2);
+            double textY = (15 - r2.getHeight()) / 2f;
+            g2.drawString(helperText, in.right, (int) (height + ft.getAscent() - textY));
+        }
+    }
+
+    @Override
+    public void setText(String string) {
+        if (!getText().equals(string)) {
+            showing(string.equals(""));
+        }
+        super.setText(string);
     }
 }
