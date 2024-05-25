@@ -9,6 +9,7 @@ import raven.drawer.component.menu.MenuValidation;
 import raven.drawer.component.menu.SimpleMenuOption;
 import raven.form.TestForm;
 import raven.form.AddEmployees;
+import raven.form.Records;
 import raven.main.Main;
 import raven.swing.AvatarIcon;
 import raven.tabbed.WindowsTabbed;
@@ -33,9 +34,9 @@ public class MyDrawerBuilder extends SimpleDrawerBuilder {
             {"~MAIN~"},
             {"Dashboard"},
             {"~WEB APP~"},
-            {"Email", "Inbox", "Read", "Compost"},
-            {"Chat"},
-            {"Calendar"},
+            {"Accounts", "Employees", "Users"},
+            {"Records"},
+            {"Inventory"},
             {"~COMPONENT~"},
             {"Advanced UI", "Cropper", "Owl Carousel", "Sweet Alert"},
             {"Forms", "Basic Elements", "Advanced Elements", "SEditors", "Wizard"},
@@ -72,7 +73,12 @@ public class MyDrawerBuilder extends SimpleDrawerBuilder {
                                 WindowsTabbed.getInstance().addTab("Employees", new AddEmployees());
                             }
                         
-                        }else if (index == 9) {
+                        } else if (index == 2) {
+                            if (subIndex == 0) {
+                                WindowsTabbed.getInstance().addTab("Records", new Records());
+                            }
+                        
+                        } else if (index == 9) {
                             Main.main.login();
                         }
                         System.out.println("Menu selected " + index + " " + subIndex);
@@ -95,7 +101,7 @@ public class MyDrawerBuilder extends SimpleDrawerBuilder {
     @Override
     public SimpleFooterData getSimpleFooterData() {
         return new SimpleFooterData()
-                .setTitle("Java Swing Drawer")
+                .setTitle("Raven and Naiza Bibe")
                 .setDescription("Version 1.1.0");
     }
 
