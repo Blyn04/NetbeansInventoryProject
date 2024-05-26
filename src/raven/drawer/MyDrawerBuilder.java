@@ -9,7 +9,8 @@ import raven.drawer.component.menu.MenuValidation;
 import raven.drawer.component.menu.SimpleMenuOption;
 import raven.form.TestForm;
 import raven.form.AddEmployees;
-import raven.form.Records;
+import raven.form.Transactions;
+import raven.form.Accounts;
 import raven.main.Main;
 import raven.swing.AvatarIcon;
 import raven.tabbed.WindowsTabbed;
@@ -71,13 +72,20 @@ public class MyDrawerBuilder extends SimpleDrawerBuilder {
                         } else if (index == 1) {
                             if (subIndex == 1) {
                                 WindowsTabbed.getInstance().addTab("Employees", new AddEmployees());
-                            }
+                                
+                            } else if (subIndex == 2) {
+                                WindowsTabbed.getInstance().addTab("Users", new Accounts());
+                                
+                            } 
                         
                         } else if (index == 2) {
                             if (subIndex == 0) {
-                                WindowsTabbed.getInstance().addTab("Records", new Records());
+                                WindowsTabbed.getInstance().addTab("Records", new Transactions());
                             }
                         
+                        } else if (index == 3) {
+
+                               
                         } else if (index == 9) {
                             Main.main.login();
                         }

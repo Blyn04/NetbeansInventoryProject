@@ -11,12 +11,12 @@ import raven.toast.Notifications;
  *
  * @author RAVEN
  */
-public class Records extends TabbedForm {
+public class Transactions extends TabbedForm {
 
     /**
      * Creates new form TestForm
      */
-    public Records() {
+    public Transactions() {
         initComponents();
     }
 
@@ -38,7 +38,7 @@ public class Records extends TabbedForm {
 
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "Transaction_ID", "Order_ID", "Account_ID", "Payment_ID", "Customer_ID"
             }
         ));
         scroll.setViewportView(table);
