@@ -56,6 +56,16 @@ public class WindowsTabbed {
         body.repaint();
     }
 
+    public void removeAllTabbe(TabbedForm tab) {
+        panelTabbed.removeAll();
+        panelTabbed.revalidate();
+        panelTabbed.repaint();
+        body.removeAll();
+        body.revalidate();
+        body.repaint();
+        
+    }
+    
     public void showTabbed(boolean show) {
         menuBar.setVisible(show);
         if (!show) {

@@ -7,7 +7,6 @@ package raven.manager;
 
 import com.formdev.flatlaf.extras.FlatAnimatedLafChange;
 import raven.main.Main;
-
 import javax.swing.*;
 import java.awt.*;
 

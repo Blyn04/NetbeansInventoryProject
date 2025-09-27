@@ -3,11 +3,18 @@ package raven.main;
 import com.formdev.flatlaf.FlatLaf;
 import com.formdev.flatlaf.fonts.roboto.FlatRobotoFont;
 import com.formdev.flatlaf.themes.FlatMacDarkLaf;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.EventQueue;
 import java.awt.Font;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.JFrame;
+import javax.swing.JRadioButton;
 import javax.swing.UIManager;
+import raven.component.chart.blankChart.ModelChart;
 import raven.drawer.Drawer;
 import raven.drawer.MyDrawerBuilder;
 import raven.login.Login;
@@ -24,6 +31,9 @@ public class Main extends javax.swing.JFrame {
 
     public static Main main;
     private Login loginForm;
+    
+    public static String universalName;
+    JRadioButton jbtn = new JRadioButton();
 
     /**
      * Creates new form Main
@@ -36,13 +46,11 @@ public class Main extends javax.swing.JFrame {
     private void init() {
         GlassPanePopup.install(this);
         Notifications.getInstance().setJFrame(this);
-        MyDrawerBuilder myDrawerBuilder = new MyDrawerBuilder();
-        Drawer.getInstance().setDrawerBuilder(myDrawerBuilder);
         WindowsTabbed.getInstance().install(this, body);
         // applyComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
         
         
-        setTitle("RAVEN & NAIZA BIBE");
+        setTitle("HealthHaven");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(new Dimension(1200, 700));
         setLocationRelativeTo(null);
@@ -70,7 +78,7 @@ public class Main extends javax.swing.JFrame {
         revalidate();
         repaint();
     }
-
+    
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -85,11 +93,11 @@ public class Main extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(body, javax.swing.GroupLayout.DEFAULT_SIZE, 1188, Short.MAX_VALUE)
+            .addComponent(body, javax.swing.GroupLayout.DEFAULT_SIZE, 896, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(body, javax.swing.GroupLayout.DEFAULT_SIZE, 696, Short.MAX_VALUE)
+            .addComponent(body, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 479, Short.MAX_VALUE)
         );
 
         pack();

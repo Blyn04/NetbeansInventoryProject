@@ -56,15 +56,15 @@ public class PasswordField extends JPasswordField {
     private boolean show;
     private boolean mouseOver = false;
     private String labelText = "Label";
-    private Color lineColor = new Color(3, 155, 216);
+    private Color lineColor = new Color(16,153,214);
     private final Image eye;
     private final Image eye_hide;
     private boolean hide = true;
     private boolean showAndHide;
 
     public PasswordField() {
-        setBorder(new EmptyBorder(20, 3, 10, 30));
-        setSelectionColor(new Color(76, 204, 255));
+        setBorder(new EmptyBorder(20, 3, 23, 3));
+        setSelectionColor(new Color(48,203,255));
         addMouseListener(new MouseAdapter() {
             @Override
             public void mouseEntered(MouseEvent me) {
@@ -162,7 +162,7 @@ public class PasswordField extends JPasswordField {
         if (mouseOver) {
             g2.setColor(lineColor);
         } else {
-            g2.setColor(new Color(150, 150, 150));
+            g2.setColor(new Color(16,153,214));
         }
         g2.fillRect(2, height - 1, width - 4, 1);
         createHintText(g2);
@@ -181,7 +181,7 @@ public class PasswordField extends JPasswordField {
 
     private void createHintText(Graphics2D g2) {
         Insets in = getInsets();
-        g2.setColor(new Color(150, 150, 150));
+        g2.setColor(new Color(16,153,214));
         FontMetrics ft = g2.getFontMetrics();
         Rectangle2D r2 = ft.getStringBounds(labelText, g2);
         double height = getHeight() - in.top - in.bottom;

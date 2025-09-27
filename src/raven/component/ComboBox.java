@@ -52,11 +52,11 @@ public class ComboBox<E> extends JComboBox<E> {
     }
 
     private String labeText = "Label";
-    private Color lineColor = new Color(3, 155, 216);
+    private Color lineColor = (new Color(16,153,214));
     private boolean mouseOver;
 
     public ComboBox() {
-        setBackground(Color.WHITE);
+        setBackground(Color.GRAY);
         setBorder(new EmptyBorder(15, 3, 5, 3));
         setUI(new ComboUI(this));
         setRenderer(new DefaultListCellRenderer() {
@@ -65,7 +65,7 @@ public class ComboBox<E> extends JComboBox<E> {
                 Component com = super.getListCellRendererComponent(jlist, o, i, bln, bln1);
                 setBorder(new EmptyBorder(5, 5, 5, 5));
                 if (bln) {
-                    com.setBackground(new Color(240, 240, 240));
+                    com.setBackground(new Color(16,153,214));
                 }
                 return com;
             }
@@ -121,17 +121,17 @@ public class ComboBox<E> extends JComboBox<E> {
             addPopupMenuListener(new PopupMenuListener() {
                 @Override
                 public void popupMenuWillBecomeVisible(PopupMenuEvent pme) {
-                    arrowButton.setBackground(new Color(200, 200, 200));
+                    arrowButton.setBackground(new Color(16,153,214));
                 }
 
                 @Override
                 public void popupMenuWillBecomeInvisible(PopupMenuEvent pme) {
-                    arrowButton.setBackground(new Color(150, 150, 150));
+                    arrowButton.setBackground(new Color(16,153,214));
                 }
 
                 @Override
                 public void popupMenuCanceled(PopupMenuEvent pme) {
-                    arrowButton.setBackground(new Color(150, 150, 150));
+                    arrowButton.setBackground(new Color(16,153,214));
                 }
             });
             TimingTarget target = new TimingTargetAdapter() {
@@ -173,12 +173,12 @@ public class ComboBox<E> extends JComboBox<E> {
                     scroll.setBackground(Color.WHITE);
                     ScrollBarCustom sb = new ScrollBarCustom();
                     sb.setUnitIncrement(30);
-                    sb.setForeground(new Color(180, 180, 180));
+                    sb.setForeground(new Color(16,153,214));
                     scroll.setVerticalScrollBar(sb);
                     return scroll;
                 }
             };
-            pop.setBorder(new LineBorder(new Color(200, 200, 200), 1));
+            pop.setBorder(new LineBorder(new Color(16,153,214), 1));
             return pop;
         }
 
@@ -193,7 +193,7 @@ public class ComboBox<E> extends JComboBox<E> {
             if (mouseOver) {
                 g2.setColor(lineColor);
             } else {
-                g2.setColor(new Color(150, 150, 150));
+                g2.setColor(new Color(16,153,214));
             }
             g2.fillRect(2, height - 1, width - 4, 1);
             createHintText(g2);
@@ -203,7 +203,7 @@ public class ComboBox<E> extends JComboBox<E> {
 
         private void createHintText(Graphics2D g2) {
             Insets in = getInsets();
-            g2.setColor(new Color(150, 150, 150));
+            g2.setColor(new Color(16,153,214));
             FontMetrics ft = g2.getFontMetrics();
             Rectangle2D r2 = ft.getStringBounds(combo.getLabeText(), g2);
             double height = getHeight() - in.top - in.bottom;
@@ -254,7 +254,7 @@ public class ComboBox<E> extends JComboBox<E> {
             public ArrowButton() {
                 setContentAreaFilled(false);
                 setBorder(new EmptyBorder(5, 5, 5, 5));
-                setBackground(new Color(150, 150, 150));
+                setBackground(new Color(16,153,214));
             }
 
             @Override

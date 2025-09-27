@@ -1,7 +1,15 @@
 package raven.form;
 
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.Vector;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import net.proteanit.sql.DbUtils;
 import raven.alerts.MessageAlerts;
+import raven.database.DBConnection;
 import raven.popup.component.PopupCallbackAction;
 import raven.popup.component.PopupController;
 import raven.tabbed.TabbedForm;
@@ -13,11 +21,48 @@ import raven.toast.Notifications;
  */
 public class Products extends TabbedForm {
 
-    /**
-     * Creates new form TestForm
-     */
+    private DefaultTableModel model;
+    
+        public void updateDB() {
+        int q, i;
+        Connection conn;
+        ResultSet rs;
+        PreparedStatement pst = null;
+        
+        DBConnection dbConnect = new DBConnection();
+        try {
+                    
+            conn = dbConnect.establishConnection();
+            pst = conn.prepareStatement("SELECT * FROM PRODUCT_INFO");
+            
+            rs = pst.executeQuery();
+            java.sql.ResultSetMetaData report = rs.getMetaData();
+            
+            q = report.getColumnCount();
+            
+            DefaultTableModel RecordTable = (DefaultTableModel)tableProducts.getModel();
+            RecordTable.setRowCount(0);
+            
+            while(rs.next()) {
+                
+                Vector columnData = new Vector();
+                
+                for(i = 0; i <= q; i++) {
+                    columnData.add(rs.getString("PRODUCT_NAME"));
+                    columnData.add(rs.getString("PRODUCT_DESCRIPTION"));
+                    columnData.add(rs.getString("PRODUCT_COST"));
+                }
+                RecordTable.addRow(columnData);
+            }
+        }
+        catch (Exception ex) {
+            JOptionPane.showMessageDialog(null, ex);
+        }
+    }
+    
     public Products() {
         initComponents();
+        updateDB();
     }
 
     /**
@@ -29,26 +74,42 @@ public class Products extends TabbedForm {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jButton1 = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        txt = new javax.swing.JTextArea();
-        jButton2 = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tableProducts = new javax.swing.JTable();
+        txtSearchIcon = new javax.swing.JLabel();
+        txtSearch = new javax.swing.JTextField();
 
-        jButton1.setText("Test");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+        tableProducts.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Product_Name", "Product_Description", "Product_Cost"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
             }
         });
+        jScrollPane2.setViewportView(tableProducts);
+        if (tableProducts.getColumnModel().getColumnCount() > 0) {
+            tableProducts.getColumnModel().getColumn(0).setPreferredWidth(150);
+            tableProducts.getColumnModel().getColumn(1).setPreferredWidth(300);
+            tableProducts.getColumnModel().getColumn(2).setPreferredWidth(100);
+        }
 
-        txt.setColumns(20);
-        txt.setRows(5);
-        jScrollPane1.setViewportView(txt);
+        txtSearchIcon.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
+        txtSearchIcon.setForeground(new java.awt.Color(16, 153, 214));
+        txtSearchIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/raven/image/search.png"))); // NOI18N
+        txtSearchIcon.setText("Search");
 
-        jButton2.setText("Show Alerts");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+        txtSearch.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtSearchKeyReleased(evt);
             }
         });
 
@@ -56,61 +117,63 @@ public class Products extends TabbedForm {
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(222, Short.MAX_VALUE)
-                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jScrollPane1)
-                    .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(136, 136, 136))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(28, 28, 28)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 690, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(txtSearchIcon)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 283, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(37, 37, 37))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(142, 142, 142)
+                .addGap(39, 39, 39)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
-                    .addComponent(jButton2))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(209, Short.MAX_VALUE))
+                    .addComponent(txtSearchIcon)
+                    .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 317, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(60, 60, 60))
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        Notifications.getInstance().show(Notifications.Type.INFO, "Test Toast Notifications");
-    }//GEN-LAST:event_jButton1ActionPerformed
+    private void txtSearchKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSearchKeyReleased
+         String tf=txtSearch.getText();
+    
+    DBConnection dbConnect = new DBConnection();
+    Connection conn;
+    ResultSet rs = null;
+    PreparedStatement pst = null;
+     try {
+         conn = dbConnect.establishConnection();
+         pst = conn.prepareStatement("SELECT PRODUCT_ID, PRODUCT_NAME, PRODUCT_DESCRIPTION, PRODUCT_COST "
+                + "FROM PRODUCT WHERE ORDER_ID LIKE '%"+tf+"%'");
+         rs=pst.executeQuery();
+         tableProducts.setModel(DbUtils.resultSetToTableModel(rs));
+         
+     }
+     catch (Exception e) {
+         JOptionPane.showMessageDialog(null, e);
+     }
+     finally {
+         try {
+             if(pst!=null) {
+                 rs.close();
+                 pst.close();
+             }
+         } catch (Exception e) {    
+         }
+     }
+    }//GEN-LAST:event_txtSearchKeyReleased
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        MessageAlerts.getInstance().showMessage("Data Saving Failure", "Oops! We encountered an issue while attempting to save your data. Please try again later or contact support for assistance. Apologies for any inconvenience caused.", MessageAlerts.MessageType.ERROR, MessageAlerts.OK_OPTION, new PopupCallbackAction() {
-            @Override
-            public void action(PopupController pc, int i) {
-                if (i == MessageAlerts.OK_OPTION) {
-                    System.out.println("Click ok");
-                }
-            }
-        });
-    }//GEN-LAST:event_jButton2ActionPerformed
-
-    @Override
-    public boolean formClose() {
-        if (txt.getText().trim().equals("")) {
-            return true;
-        }
-        int opt = JOptionPane.showConfirmDialog(this, "Data not save do you want to close ?", "Close", JOptionPane.YES_NO_OPTION);
-        return opt == JOptionPane.YES_OPTION;
-    }
-
-    @Override
-    public void formOpen() {
-        System.out.println("Form open");
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea txt;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTable tableProducts;
+    private javax.swing.JTextField txtSearch;
+    private javax.swing.JLabel txtSearchIcon;
     // End of variables declaration//GEN-END:variables
 }
